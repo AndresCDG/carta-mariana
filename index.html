@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta para Mariana</title>
+
+<style>
+
+body{
+background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+font-family: 'Georgia', serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+overflow:hidden;
+}
+
+.carta{
+background:white;
+width:650px;
+padding:40px;
+border-radius:15px;
+box-shadow:0px 10px 30px rgba(0,0,0,0.2);
+line-height:1.8;
+animation: aparecer 2s ease;
+}
+
+h1{
+text-align:center;
+color:#e63946;
+}
+
+p{
+font-size:18px;
+color:#333;
+}
+
+.firma{
+margin-top:30px;
+font-weight:bold;
+}
+
+.corazon{
+position:absolute;
+color:red;
+font-size:20px;
+animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-800px);opacity:0;}
+}
+
+@keyframes aparecer{
+from{opacity:0; transform:scale(0.9);}
+to{opacity:1; transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="carta">
+
+<h1>Para Mariana ❤️</h1>
+
+<p>Hola Mariana,</p>
+
+<p>
+Quería escribirte esta pequeña carta para enviarte un poco de luz,
+fuerza y cariño en este momento difícil que estás pasando.
+Aunque yo no esté ahí físicamente, quiero que sepas que estoy
+pensando mucho en ti y deseando de corazón que cada día te sientas
+un poquito mejor.
+</p>
+
+<p>
+A veces la vida nos pone pruebas que parecen muy grandes,
+pero también nos recuerda lo fuertes que podemos llegar a ser.
+Y tú, Mariana, eres una persona muy fuerte.
+Incluso en los momentos difíciles, tu historia sigue adelante
+y todavía hay muchos días bonitos esperándote.
+</p>
+
+<p>
+Si en algún momento te sientes cansada o triste,
+recuerda que no estás sola.
+Hay personas que te quieren, que piensan en ti
+y que están esperando verte sonreír otra vez.
+</p>
+
+<p>
+Tómalo un día a la vez. Respira, descansa y confía en que
+todo esto va a pasar. Los momentos difíciles no duran para siempre,
+pero las personas fuertes como tú siempre encuentran la forma
+de salir adelante.
+</p>
+
+<p>
+Te mando un abrazo enorme lleno de esperanza,
+de esos que reconfortan incluso a la distancia.
+</p>
+
+<p class="firma">
+Con mucho cariño ❤️<br>
+Andrés
+</p>
+
+</div>
+
+<script>
+
+function crearCorazon(){
+const corazon = document.createElement("div");
+corazon.classList.add("corazon");
+corazon.innerHTML="❤️";
+corazon.style.left=Math.random()*100+"vw";
+corazon.style.fontSize=(Math.random()*20+10)+"px";
+document.body.appendChild(corazon);
+
+setTimeout(()=>{
+corazon.remove();
+},6000);
+}
+
+setInterval(crearCorazon,400);
+
+</script>
+
+</body>
+</html>
